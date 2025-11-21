@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>لعبة مرعبة</title>
+
+<!-- خط مرعب -->
+<link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        background: black;
+        color: red;
+        font-family: 'Creepster', cursive;
+        font-size: 22px;
+        text-align: center;
+        padding-top: 80px;
+        user-select: none;
+    }
+
+    button {
+        font-family: inherit;
+        padding: 10px 25px;
+        background: darkred;
+        border: 2px solid red;
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background: red;
+        color: black;
+    }
+
+    .hidden { display: none; }
+
+    #codeArea {
+        white-space: pre-line;
+        height: 300px;
+        overflow: hidden;
+        font-size: 18px;
+    }
+
+    .glitch {
+        animation: glitch 0.4s infinite;
+    }
+
+    @keyframes glitch {
+        0% { text-shadow: 2px 2px red; }
+        50% { text-shadow: -2px -2px #800000; }
+        100% { text-shadow: 2px -2px #ff0000; }
+    }
+
+</style>
+</head>
+<body>
+
+<div id="start">
+    <p>هل أنت متأكد من أنك تريد الدخول؟</p>
+    <button onclick="yes()">نعم</button>
+    <button onclick="no()">لا</button>
+</div>
+
+<div id="loading" class="hidden">
+    <p>جاري التحقق...</p>
+</div>
+
+<div id="codeArea" class="hidden"></div>
+
+<div id="hacked" class="hidden glitch">
+    <p style="font-size: 30px;">
+        ████████████████████████████████<br>
+        ███   تم اختراق جهازك بالكامل   ███<br>
+        ███       من طرف عمي عمر        ███<br>
+        ███        لا يوجد مهرب...      ███<br>
+        ████████████████████████████████
+    </p>
+
+    <div id="fakeData" style="color:#ff4444; margin-top:30px; font-size:22px;"></div>
+
+    <p style="margin-top:40px;">اضغط في أي مكان للخروج...</p>
+</div>
+
+<div id="noescape" class="hidden">
+    <p>تذكّر: لا يوجد مهرب</p>
+</div>
+
+<script>
+function yes() {
+    document.getElementById("start").classList.add("hidden");
+    document.getElementById("loading").classList.remove("hidden");
+
+    setTimeout(() => {
+        document.getElementById("loading").classList.add("hidden");
+        startRandomCode();
+    }, 1500);
+}
+
+function no() {
+    document.getElementById("start").classList.add("hidden");
+    document.getElementById("noescape").classList.remove("hidden");
+}
+
+function startRandomCode() {
+    const codeArea = document.getElementById("codeArea");
+    codeArea.classList.remove("hidden");
+
+    let interval = setInterval(() => {
+        let r = Math.floor(Math.random() * 999999);
+        codeArea.innerHTML += r + " @#%!&* " + Math.random() + "\n";
+
+        if (Math.random() < 0.01) {
+            clearInterval(interval);
+            setTimeout(showHack, 300);
+        }
+    }, 40);
+}
+
+function generateFakeData() {
+    let lat = (Math.random()*180 - 90).toFixed(6);
+    let lon = (Math.random()*360 - 180).toFixed(6);
+
+    let info = "";
+    info += "📍 الإحداثيات الحالية:\n";
+    info += lat + " , " + lon + "\n\n";
+
+    info += "بيانات جهازك:\n";
+    for (let i = 0; i < 5; i++) {
+        info += "DATA_" + Math.floor(Math.random()*99999) + 
+                " => " + Math.random().toString(36).substring(2,12) +
+                " @#" + Math.floor(Math.random()*9999) + "\n";
+    }
+
+    return info;
+}
+
+function showHack() {
+    document.getElementById("codeArea").classList.add("hidden");
+    document.getElementById("hacked").classList.remove("hidden");
+
+    document.getElementById("fakeData").innerText = generateFakeData();
+
+    document.addEventListener("click", () => {
+        document.getElementById("hacked").classList.add("hidden");
+        document.getElementById("noescape").classList.remove("hidden");
+    }, { once: true });
+}
+</script>
+
+</body>
+</html>
